@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-11-chrm-talent-leadership-summit",
+    "date": "2026-11-16",
+    "client": "CHRM COLLEGE",
+    "type": "10th Annual Talent & Leadership Summit",
+    "location": "PrideInn Paradise, Mombasa",
+    "label": "Summit Moderator",
+    "participants": "",
+    "blurb": "Sakwa moderated the five-day summit, held from 16 to 20 November under the theme \"The Human Edge: Leading in an age of Intelligence & Change\". The line-up included keynote speaker Dr. Isaac Nzyoka of Old Mutual and speakers from Absa, Safaricom and Jambojet.",
+    "outcome": "",
+    "quote": "",
+    "images": [
+      "images/events/chrm/chrm1.jpeg",
+      "images/events/chrm/chrm2.jpeg",
+      "images/events/chrm/chrm3.jpeg",
+      "images/events/chrm/chrm4.jpeg",
+      "images/events/chrm/chrm5.jpeg"
+    ]
+  },
+  {
     "id": "2026-09-kenya-red-cross-leadership",
     "date": "2026-09-10",
     "client": "KENYA RED CROSS",
