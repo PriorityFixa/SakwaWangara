@@ -14,7 +14,8 @@ function animateCountUp(el, target, duration = 1400) {
     const start = performance.now();
 
     function step(now) {
-        const progress = Math.min((now - start) / duration, 1);
+        // the first frame's timestamp can be earlier than start, so clamp at 0
+        const progress = Math.min(Math.max((now - start) / duration, 0), 1);
         // ease-out so it slows down near the end, feels less mechanical
         const eased = 1 - Math.pow(1 - progress, 3);
         const value = Math.floor(eased * target);
