@@ -138,12 +138,6 @@ if (enquiryForm) {
         };
 
 
-        console.log(
-            "Training enquiry:",
-            enquiry
-        );
-
-
         try {
 
             /* Send enquiry to Cloudflare Worker */
@@ -175,12 +169,6 @@ if (enquiryForm) {
                 result = null;
 
             }
-
-
-            console.log(
-                "Worker response:",
-                result
-            );
 
 
             /* Successful submission */
@@ -259,7 +247,7 @@ if (enquiryForm) {
                     "form-status error";
 
                 formStatus.textContent =
-                    "Unable to connect to the enquiry service. Your information has NOT been cleared. Please try again.";
+                    "Unable to connect to the enquiry service. Your information has NOT been cleared. Please try again, or call or WhatsApp 0738 623 727.";
 
             }
 

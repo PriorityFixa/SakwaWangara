@@ -206,6 +206,13 @@ button {
     line-height: 1.4;
 }
 
+/* Darker gold where labels sit on the cream background */
+.program .label,
+.audience .label,
+.form-box .label {
+    color: #72531f;
+}
+
 .section-number {
     margin-bottom: 45px;
 }
@@ -416,7 +423,7 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255,255,255,0.035);
+    background: var(--white);
     border: 1px solid rgba(255,255,255,0.07);
 }
 
@@ -877,6 +884,18 @@ p {
     display: block;
     color: var(--cream);
     font-size: 14px;
+}
+
+.contact-details a {
+    display: inline-block;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.contact-details a:hover {
+    color: var(--gold-light);
 }
 
 
@@ -1401,18 +1420,6 @@ p {
    gallery-landscape blocks — same visual language, any count)
 ========================================================= */
 
-.event-photo-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
-
-.event-photo-grid .gallery-photo {
-    flex: 0 1 340px;
-    min-width: 280px;
-}
-
 .event-photo-grid .gallery-photo {
     height: 380px;
 }
@@ -1630,7 +1637,7 @@ p {
 }
 .event-photo-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
 }
 
@@ -1690,9 +1697,9 @@ p {
     text-overflow: ellipsis;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
     .event-photo-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
