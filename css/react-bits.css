@@ -1,0 +1,171 @@
+/* =========================================================
+   REACT BITS EFFECTS
+   Plain CSS/JS versions of effects from https://reactbits.dev
+   (this site doesn't use React). Works with js/react-bits.js.
+   Copyright (c) 2026 David Haz. MIT + Commons Clause:
+   https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
+
+   To remove everything: delete the two files, their two lines
+   in index.html, and the "blur-word" and "star-border" classes.
+========================================================= */
+
+
+/* LIGHT RAYS — soft gold stage light behind the hero */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.light-rays {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Lets the light show through behind Sakwa's photo */
+.hero.has-rays .photo-frame {
+    background: rgba(33,30,24,0.35);
+}
+
+
+/* BLUR TEXT — hero headline comes into focus word by word */
+
+.blur-word {
+    display: inline-block;
+    font-style: normal;
+    animation: blurWord 0.75s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+    animation-delay: calc(var(--i) * 110ms);
+}
+
+@keyframes blurWord {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-24px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+
+/* STAR BORDER — a light that travels around the button */
+
+@property --star-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.star-border {
+    position: relative;
+}
+
+.star-border::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--star-angle),
+        transparent 0 65%,
+        var(--gold) 85%,
+        #fff3d6 97%,
+        transparent 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: starBorder 4s linear infinite;
+}
+
+@keyframes starBorder {
+    to {
+        --star-angle: 360deg;
+    }
+}
+
+
+/* SPOTLIGHT CARD and GLARE HOVER — only where there is a mouse */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .service-card,
+    .approach-item,
+    .engagement-card {
+        position: relative;
+    }
+
+    .service-card::after,
+    .approach-item::after,
+    .engagement-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle 280px at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(223,189,118,0.20),
+            rgba(223,189,118,0.07) 45%,
+            transparent 100%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+    }
+
+    .service-card:hover::after,
+    .approach-item:hover::after,
+    .engagement-card:hover::after {
+        opacity: 1;
+    }
+
+    .gallery-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            -45deg,
+            transparent 42%,
+            rgba(255,243,214,0.38) 50%,
+            transparent 58%
+        ) 100% 100% / 280% 280% no-repeat;
+        pointer-events: none;
+    }
+
+    .gallery-photo:hover::after,
+    .gallery-photo:focus-visible::after {
+        background-position: 0 0;
+        transition: background-position 0.8s ease;
+    }
+
+}
+
+
+/* Visitors who ask their device for less motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .blur-word,
+    .star-border::after {
+        animation: none;
+    }
+
+    .star-border::after,
+    .gallery-photo::after {
+        display: none;
+    }
+
+}
