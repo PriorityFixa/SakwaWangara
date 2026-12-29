@@ -1,6 +1,6 @@
 /* =========================================================
    STAT COUNT-UP ANIMATION
-   Counts each number in .stat dd up from zero, once, when it
+   Counts each number in .stat strong up from zero, once, when it
    scrolls into view. The real number always stays in the page
    (the moving one is drawn on top by css/effects.css), so
    screen readers and search engines never see a partial count.
@@ -46,7 +46,7 @@
         });
     }, { threshold: 0.4 });
 
-    document.querySelectorAll(".stat dd").forEach(function (el) {
+    document.querySelectorAll(".stat strong").forEach(function (el) {
         observer.observe(el);
     });
 })();

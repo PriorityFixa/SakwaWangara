@@ -53,6 +53,36 @@ document.querySelectorAll("[data-programme]").forEach(function (link) {
 
 
 /* =========================================================
+   PROGRAMME CARDS
+   The arrow buttons move the row by about one screen.
+========================================================= */
+
+const programmes = document.getElementById("programmes");
+const programmeButtons = document.querySelectorAll("[data-scroll]");
+
+function updateProgrammeButtons() {
+    const end = programmes.scrollWidth - programmes.clientWidth;
+    programmeButtons[0].disabled = programmes.scrollLeft < 8;
+    programmeButtons[1].disabled = programmes.scrollLeft > end - 8;
+}
+
+if (programmes) {
+    programmeButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            programmes.scrollBy({
+                left: Number(button.dataset.scroll) * programmes.clientWidth * 0.8,
+                behavior: calm ? "auto" : "smooth"
+            });
+        });
+    });
+    programmes.addEventListener("scroll", updateProgrammeButtons, { passive: true });
+    window.addEventListener("resize", updateProgrammeButtons);
+    updateProgrammeButtons();
+}
+
+
+/* =========================================================
    TRAINING ENQUIRY FORM
 ========================================================= */
 

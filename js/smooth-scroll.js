@@ -22,14 +22,15 @@
   const REVEAL = [
     '.logo-row',
     '.about-text',
+    '.impact h2',
+    '.tile',
     '.section-heading',
-    '.grouped-list',
+    '.carousel > li',
     '.program-photo',
     '.program-content',
-    '.approach-item',
     '.engagement-card',
-    '.stats-grid',
     '.audience-list',
+    '.contact-info',
     '.form-box',
   ];
 
@@ -114,8 +115,8 @@
       // A paused animation holds the block at its first frame. Nothing is left
       // behind once it has played, so hover effects keep working.
       const animation = el.animate(
-        [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 700, delay: Math.min(place, 4) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        [{ opacity: 0, translate: '0 48px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 900, delay: Math.min(place, 4) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
       );
       animation.pause();
       waiting.set(el, animation);

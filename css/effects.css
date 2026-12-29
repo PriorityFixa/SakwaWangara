@@ -11,7 +11,7 @@ fx-word {
 /* Holds the headline back until effects.js starts it, so it never
    flashes. If the script fails, the headline appears by itself. */
 @media (prefers-reduced-motion: no-preference) {
-    .hero-content h1:not(.fx-ready) {
+    .hero h1:not(.fx-ready) {
         animation: fx-hold 1.2s step-end backwards;
     }
 }
@@ -22,7 +22,7 @@ fx-word {
 }
 
 /* One pass of light across the gold line */
-.hero-content h1 span.fx-shine {
+.hero-promise.fx-shine {
     color: transparent;
     background: linear-gradient(
         105deg,
@@ -40,14 +40,46 @@ fx-word {
 }
 
 /* The moving number, drawn over the real one */
-.stat dd.is-counting {
+.stat strong.is-counting {
     position: relative;
     color: transparent;
 }
 
-.stat dd.is-counting::after {
+.stat strong.is-counting::after {
     content: attr(data-count) / "";
     position: absolute;
     inset: 0 auto auto 0;
-    color: var(--label);
+    color: var(--number, currentColor);
 }
+
+/* ---------- Scroll scenes ----------
+   Tied to the scroll position itself. Browsers without support,
+   and visitors who ask for less motion, see everything at rest. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-photo img {
+            animation: hero-leave linear both;
+            animation-timeline: scroll();
+            animation-range: 0 100vh;
+            transform-origin: 50% 100%;
+        }
+
+        .engagement-lead .engagement-cover img,
+        .audience-photo,
+        .about-photo img,
+        .tile-photo img {
+            animation: settle linear both;
+            animation-timeline: view();
+        }
+
+        .approach-item:not(:last-child)::after {
+            animation: fill-line linear both;
+            animation-timeline: view();
+            animation-range: contain 0% contain 55%;
+        }
+    }
+}
+
+@keyframes hero-leave { to { transform: scale(1.14); } }
+@keyframes settle { from { scale: 1.22; } to { scale: 1; } }
+@keyframes fill-line { from { transform: scaleY(0); } }

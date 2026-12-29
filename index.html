@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d0c0a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0a09">
 
     <title>Sakwa Wangara | Leadership &amp; Corporate Trainer</title>
 
@@ -65,43 +64,41 @@
 <!-- ===== HERO ===== -->
 
 <section class="hero" id="home">
-    <div class="container hero-grid">
+    <div class="hero-photo">
+        <img
+            src="images/hero/SakwaHero.webp"
+            alt="Sakwa Wangara explaining a point during a masterclass"
+            width="1100"
+            height="1236"
+            fetchpriority="high"
+        >
+    </div>
 
+    <div class="container">
         <div class="hero-content">
-            <h1>
-                Lead with clarity.
-                <span>Deliver lasting impact.</span>
-            </h1>
+        <h1>
+            Lead with clarity.
+            <span class="hero-promise">Deliver lasting impact.</span>
+        </h1>
 
-            <p>
-                Practical leadership and corporate training that builds
-                stronger teams, develops confident leaders and turns
-                potential into performance.
-            </p>
+        <p>
+            Practical leadership and corporate training that builds
+            stronger teams, develops confident leaders and turns
+            potential into performance.
+        </p>
 
-            <div class="hero-buttons">
-                <a href="#contact" class="button button-primary">Book a Training</a>
-                <a href="#services" class="button button-secondary">Explore Training</a>
-            </div>
+        <div class="hero-buttons">
+            <a href="#contact" class="button button-primary">Book a Training</a>
+            <a href="#services" class="button button-secondary">Explore Training</a>
         </div>
-
-        <div class="hero-photo">
-            <img
-                src="images/hero/SakwaHero.webp"
-                alt="Sakwa Wangara explaining a point during a masterclass"
-                width="1100"
-                height="1236"
-                fetchpriority="high"
-            >
         </div>
-
     </div>
 </section>
 
 
 <!-- ===== ORGANISATIONS ===== -->
 
-<section class="logos" aria-labelledby="logos-title">
+<section class="logos light" aria-labelledby="logos-title">
     <div class="container">
         <h2 id="logos-title">Selected organisations Sakwa has trained</h2>
 
@@ -118,8 +115,12 @@
 
 <!-- ===== ABOUT ===== -->
 
-<section class="section about" id="about">
-    <div class="container about-grid">
+<section class="about" id="about">
+    <div class="about-photo">
+        <img src="images/scenes/about.webp" alt="Sakwa Wangara speaking to a group, microphone in hand" width="1000" height="1100" loading="lazy">
+    </div>
+
+    <div class="about-content">
 
         <h2 class="large-heading">
             Great leadership is not just about knowing what to do.
@@ -159,11 +160,29 @@
 </section>
 
 
+<!-- ===== IMPACT ===== -->
+
+<section class="section impact" aria-labelledby="impact-title">
+    <div class="container">
+        <h2 id="impact-title">Trusted by organisations. Focused on results.</h2>
+
+        <ul class="bento">
+            <li class="tile tile-photo tile-tall"><img src="images/scenes/impact.webp" alt="Sakwa Wangara, arms wide, making a point to a workshop" width="1200" height="1000" loading="lazy"></li>
+            <li class="tile tile-red tile-wide stat"><strong>5,000+</strong> <span>professionals trained</span></li>
+            <li class="tile stat"><strong>200+</strong> <span>workshops facilitated</span></li>
+            <li class="tile stat"><strong>50+</strong> <span>organisations served</span></li>
+            <li class="tile tile-gold tile-wide stat"><strong>23+</strong> <span>years of professional experience, certified SPHRi and <span class="nowrap">CHRP-K</span></span></li>
+            <li class="tile tile-photo tile-wide"><img src="images/scenes/room.webp" alt="Sakwa Wangara leading a workshop around a large table" width="1200" height="560" loading="lazy"></li>
+        </ul>
+    </div>
+</section>
+
+
 <!-- ===== TRAINING =====
-     Tapping a row opens the enquiry form with that programme chosen.
+     Choosing a card opens the enquiry form with that programme chosen.
      data-programme must match an option in the form's programme list. -->
 
-<section class="section section-grouped" id="services">
+<section class="section" id="services">
     <div class="container">
 
         <div class="section-heading">
@@ -175,58 +194,69 @@
             </p>
         </div>
 
-        <ul class="grouped-list">
-            <li>
-                <a class="service-row" href="#contact" data-programme="Leadership Development">
-                    <h3>Leadership Development</h3>
-                    <p>Develop confident, accountable and purpose-driven leaders who can align people, make better decisions and translate strategy into action.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-            <li>
-                <a class="service-row" href="#contact" data-programme="C-Suite &amp; Executive Leadership">
-                    <h3>C-Suite &amp; Executive Leadership</h3>
-                    <p>Strengthen strategic thinking, alignment, communication and leadership effectiveness at senior levels.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-            <li>
-                <a class="service-row" href="#contact" data-programme="Team Building &amp; Facilitation">
-                    <h3>Team Building &amp; Facilitation</h3>
-                    <p>Experiential and engaging team experiences that strengthen collaboration, trust, communication and shared accountability.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-            <li>
-                <a class="service-row" href="#contact" data-programme="Customer Service Excellence">
-                    <h3>Customer Service Excellence</h3>
-                    <p>Practical customer-experience training that helps teams understand expectations, agree clear service standards and deliver them consistently.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-            <li>
-                <a class="service-row" href="#contact" data-programme="Professional Etiquette &amp; Communication">
-                    <h3>Professional Etiquette &amp; Communication</h3>
-                    <p>Professional conduct, interpersonal skills, communication and workplace etiquette that help people represent themselves and their organisations with confidence.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-            <li>
-                <a class="service-row" href="#contact" data-programme="Performance Management">
-                    <h3>Performance Management</h3>
-                    <p>Help managers set measurable targets and run fair appraisals, scoring against KPIs and evidence rather than impressions.</p>
-                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-                </a>
-            </li>
-        </ul>
+        </div>
 
+    <ul class="carousel" id="programmes">
+        <li>
+            <a class="card" href="#contact" data-programme="Leadership Development">
+                <img src="images/scenes/leadership.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>Leadership Development</h3>
+                <p>Develop confident, accountable and purpose-driven leaders who can align people, make better decisions and translate strategy into action.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="#contact" data-programme="C-Suite &amp; Executive Leadership">
+                <img src="images/scenes/executive.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>C-Suite &amp; Executive Leadership</h3>
+                <p>Strengthen strategic thinking, alignment, communication and leadership effectiveness at senior levels.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="#contact" data-programme="Team Building &amp; Facilitation">
+                <img src="images/scenes/team.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>Team Building &amp; Facilitation</h3>
+                <p>Experiential and engaging team experiences that strengthen collaboration, trust, communication and shared accountability.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="#contact" data-programme="Customer Service Excellence">
+                <img src="images/scenes/service.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>Customer Service Excellence</h3>
+                <p>Practical customer-experience training that helps teams understand expectations, agree clear service standards and deliver them consistently.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="#contact" data-programme="Professional Etiquette &amp; Communication">
+                <img src="images/scenes/communication.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>Professional Etiquette &amp; Communication</h3>
+                <p>Professional conduct, interpersonal skills, communication and workplace etiquette that help people represent themselves and their organisations with confidence.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="#contact" data-programme="Performance Management">
+                <img src="images/scenes/performance.webp" alt="" width="800" height="1100" loading="lazy">
+                <h3>Performance Management</h3>
+                <p>Help managers set measurable targets and run fair appraisals, scoring against KPIs and evidence rather than impressions.</p>
+                <svg class="card-plus" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5v12M5 11h12"/></svg>
+            </a>
+        </li>
+    </ul>
+
+    <div class="container carousel-buttons">
+        <button type="button" data-scroll="-1" aria-label="Previous programmes"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m14 4-7 7 7 7"/></svg></button>
+        <button type="button" data-scroll="1" aria-label="More programmes"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7"/></svg></button>
     </div>
 </section>
 
 
 <!-- ===== FEATURED PROGRAMME ===== -->
 
-<section class="section" id="program">
+<section class="section featured" id="program">
     <div class="container program-grid">
 
         <div class="program-photo">
@@ -255,7 +285,7 @@
                 <li>Leadership Application &amp; Follow-Up</li>
             </ul>
 
-            <a href="#contact" class="button button-secondary" data-programme="Team Building &amp; Facilitation">Enquire About This Programme</a>
+            <a href="#contact" class="button button-light" data-programme="Team Building &amp; Facilitation">Enquire About This Programme</a>
         </div>
 
     </div>
@@ -264,8 +294,8 @@
 
 <!-- ===== APPROACH ===== -->
 
-<section class="section section-grouped" id="approach">
-    <div class="container">
+<section class="section" id="approach">
+    <div class="container approach">
 
         <div class="section-heading">
             <h2>From assessment to lasting impact.</h2>
@@ -273,9 +303,10 @@
                 Every programme is structured around practical needs,
                 experiential learning, application and measurable progress.
             </p>
+            <img src="images/scenes/approach.webp" alt="Sakwa Wangara explaining a point during a workshop" width="900" height="1100" loading="lazy">
         </div>
 
-        <ol class="approach-grid">
+        <ol class="approach-list">
             <li class="approach-item">
                 <h3>Understand</h3>
                 <p>Understand strategy, team dynamics and baseline behaviours before the programme begins.</p>
@@ -323,42 +354,11 @@
 </section>
 
 
-<!-- ===== IMPACT ===== -->
-
-<section class="section section-grouped" aria-labelledby="impact-title">
-    <div class="container">
-
-        <div class="section-heading">
-            <h2 id="impact-title">Trusted by organisations. Focused on results.</h2>
-        </div>
-
-        <dl class="stats-grid">
-            <div class="stat">
-                <dt>Professionals trained</dt>
-                <dd>5,000+</dd>
-            </div>
-            <div class="stat">
-                <dt>Workshops facilitated</dt>
-                <dd>200+</dd>
-            </div>
-            <div class="stat">
-                <dt>Organisations served</dt>
-                <dd>50+</dd>
-            </div>
-            <div class="stat">
-                <dt>Years of professional experience</dt>
-                <dd>23+</dd>
-            </div>
-        </dl>
-
-    </div>
-</section>
-
-
 <!-- ===== WHO WE SERVE ===== -->
 
-<section class="section">
-    <div class="container audience-grid">
+<section class="section audience">
+    <img class="audience-photo" src="images/scenes/audience.webp" alt="" width="1280" height="800" loading="lazy">
+    <div class="container">
 
         <div class="section-heading">
             <h2>Developing the people who move organisations forward.</h2>
@@ -386,7 +386,7 @@
 
 <!-- ===== CONTACT ===== -->
 
-<section class="section section-grouped" id="contact">
+<section class="section contact" id="contact">
     <div class="container contact-grid">
 
         <div class="contact-info">
@@ -430,7 +430,7 @@
             </ul>
         </div>
 
-        <div class="form-box">
+        <div class="form-box light">
             <h3>Request a training programme</h3>
             <p class="form-hint">Fields marked * are required.</p>
 

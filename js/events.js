@@ -89,9 +89,10 @@ function renderEngagements(events, container) {
 
     sortedEvents.forEach(event => {
         const card = document.createElement('article');
-        card.className = 'engagement-card';
-
         const images = getImages(event);
+        // The newest event with photos leads the section at full width
+        const isLead = event === sortedEvents[0] && images.length > 0;
+        card.className = isLead ? 'engagement-card engagement-lead' : 'engagement-card';
 
         const participants = event.participants ? ` · ${escapeHTML(event.participants)}` : '';
         const blurb = event.blurb ? `<p>${escapeHTML(event.blurb)}</p>` : '';

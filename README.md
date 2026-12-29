@@ -100,14 +100,14 @@ sakwa-wangara/
 
 The website follows the principles of Apple's Human Interface Guidelines:
 
-* Light and dark appearance, following the visitor's device
+* One dark, stage-like appearance so the photos lead; the logo band and enquiry form are light
 * System font, sized in `rem` so it grows with the visitor's text size
 * Tap targets of at least 44px, with visible focus and pressed states
-* Gold used for actions, the main headline and small accents
+* Gold for actions, crimson from Sakwa's shirt for the big moments
 * Translucent material on the header and photo viewer controls only
 * Motion switches off for visitors who ask for less of it
 
-All colours are variables at the top of `css/style.css`, once for light and once for dark.
+Colours are variables at the top of `css/style.css`. Cropped photos for the large scenes are in `images/scenes/`. Scroll motion is in `css/effects.css`.
 
 ## 📸 Images
 

@@ -11,7 +11,7 @@
 (function () {
     'use strict';
 
-    const headline = document.querySelector('.hero-content h1');
+    const headline = document.querySelector('.hero h1');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (calm || !Element.prototype.animate) {
@@ -70,7 +70,7 @@
         Promise.allSettled(moves.map(move => move.finished)).then(() => {
             headline.innerHTML = original; // back to the plain heading
 
-            const gold = headline.querySelector('span');
+            const gold = headline.querySelector('.hero-promise');
             if (!gold) return;
             gold.classList.add('fx-shine');
             gold.addEventListener('animationend', () => gold.classList.remove('fx-shine'), { once: true });
