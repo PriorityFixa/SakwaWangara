@@ -71,7 +71,7 @@ Provides organisations with a way to enquire about and book training sessions.
 
 ### Fonts
 
-Each device's own system font (San Francisco on Apple devices). No fonts are downloaded.
+Inter (`fonts/inter.woff2`, open licence), a close match for Apple's San Francisco, served from this site.
 
 ## 📁 Project Structure
 
@@ -101,7 +101,7 @@ sakwa-wangara/
 The website follows the principles of Apple's Human Interface Guidelines:
 
 * One dark, stage-like appearance so the photos lead; the enquiry form is light
-* System font, sized in `rem` so it grows with the visitor's text size
+* Inter, sized in `rem` so it grows with the visitor's text size
 * Tap targets of at least 44px, with visible focus and pressed states
 * Gold for actions, crimson from Sakwa's shirt for the big moments
 * Translucent material on the header and photo viewer controls only

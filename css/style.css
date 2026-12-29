@@ -3,13 +3,25 @@
    Leadership & Corporate Trainer
 
    Follows the principles of Apple's Human Interface Guidelines:
-   - the device's own system font, sized in rem so it grows with
+   - Inter, a close match for San Francisco, in rem so text grows with
      the visitor's text-size setting
    - one dark, stage-like appearance so photos lead; forms are light
    - at least 44px for anything that can be tapped
    - translucent material on controls only, never on content
    - gold for actions; crimson, from Sakwa's shirt, for big moments
 ========================================================= */
+
+
+/* ---------- Font ----------
+   Inter, a close match for Apple's San Francisco. It is served from
+   this site, so every device shows the same lettering. */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
 
 
 /* ---------- Colours ---------- */
@@ -40,7 +52,7 @@
     --error: #b3261e;
     --success: #1f6b35;
 
-    --font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font: "Inter", -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --radius: 28px;
     --bar-height: 56px;
 }
