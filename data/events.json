@@ -11,11 +11,11 @@
     "outcome": "",
     "quote": "",
     "images": [
+      "images/events/chrm/chrm5.jpeg",
       "images/events/chrm/chrm1.jpeg",
       "images/events/chrm/chrm2.jpeg",
       "images/events/chrm/chrm3.jpeg",
-      "images/events/chrm/chrm4.jpeg",
-      "images/events/chrm/chrm5.jpeg"
+      "images/events/chrm/chrm4.jpeg"
     ]
   },
   {
@@ -30,9 +30,9 @@
     "outcome": "",
     "quote": "",
     "images": [
+      "images/events/krc/krc2.jpg",
       "images/events/krc/krc1A.jpg",
       "images/events/krc/krc1.jpg",
-      "images/events/krc/krc2.jpg",
       "images/events/krc/krc3.jpg",
       "images/events/krc/krc4.jpg"
     ]
@@ -87,11 +87,11 @@
     "outcome": "",
     "quote": "",
     "images": [
+      "images/events/talk/Talk1A.jpeg",
       "images/events/talk/Talk4.jpeg",
       "images/events/talk/Talk6.jpeg",
       "images/events/talk/Talk3i.jpeg",
-      "images/events/talk/Talk5i.jpeg",
-      "images/events/talk/Talk1A.jpeg"
+      "images/events/talk/Talk5i.jpeg"
     ]
   },
   {

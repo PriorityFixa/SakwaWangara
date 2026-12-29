@@ -1020,7 +1020,7 @@ p { text-wrap: pretty; }
     .engagement-card.engagement-lead { grid-column: 1 / -1; }
     .engagement-lead { margin-inline: -20px; }
     .engagement-lead .engagement-cover { aspect-ratio: 4 / 3; border-radius: 0; }
-    .engagement-lead .engagement-cover img { object-position: 52% 0; }
+    .engagement-lead .engagement-cover img { object-position: 70% 0; }
     .engagement-lead .engagement-body { position: relative; margin-top: -170px; padding: 110px 20px 0; border-radius: 0; background: linear-gradient(transparent, var(--bg) 120px); }
 }
 
