@@ -1202,9 +1202,10 @@ p {
         height: 430px;
     }
 
+    /* Sits under the photo so his hands never cover the text */
     .hero-card {
-        left: 15px;
-        bottom: 15px;
+        position: static;
+        min-width: 0;
     }
 
 
