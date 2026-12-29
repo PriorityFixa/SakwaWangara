@@ -42,14 +42,14 @@ fx-word {
 /* The moving number, drawn over the real one */
 .stat strong.is-counting {
     position: relative;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
 .stat strong.is-counting::after {
     content: attr(data-count) / "";
     position: absolute;
     inset: 0 auto auto 0;
-    color: var(--number, currentColor);
+    -webkit-text-fill-color: currentColor;
 }
 
 /* ---------- Scroll scenes ----------
