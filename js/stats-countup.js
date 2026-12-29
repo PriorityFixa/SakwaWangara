@@ -1,56 +1,52 @@
 /* =========================================================
    STAT COUNT-UP ANIMATION
-   Add this as a new file (e.g. js/stats-countup.js) and
-   include it with <script src="js/stats-countup.js" defer></script>
-   just before </body>, alongside your other script tags.
-
-   Reads each .stat-card h3 (e.g. "5000+"), animates from 0 up
-   to that number, and re-adds the "+" suffix at the end — no
-   HTML changes needed, it works with the numbers already there.
+   Counts each number in .stat dd up from zero, once, when it
+   scrolls into view. The real number always stays in the page
+   (the moving one is drawn on top by css/effects.css), so
+   screen readers and search engines never see a partial count.
 ========================================================= */
 
-function animateCountUp(el, target, duration = 1400) {
-    const suffix = el.textContent.replace(/[0-9]/g, ""); // keeps "+" or any other trailing character
-    const start = performance.now();
+(function () {
+    "use strict";
 
-    function step(now) {
-        // the first frame's timestamp can be earlier than start, so clamp at 0
-        const progress = Math.min(Math.max((now - start) / duration, 0), 1);
-        // ease-out so it slows down near the end, feels less mechanical
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const value = Math.floor(eased * target);
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
 
-        el.textContent = value.toLocaleString() + suffix;
+    function countUp(el, duration = 1200) {
+        const text = el.textContent.trim();
+        const target = parseInt(text.replace(/[^0-9]/g, ""), 10);
+        const suffix = text.replace(/[0-9,]/g, "");
+        if (!Number.isFinite(target)) return;
 
-        if (progress < 1) {
+        const start = performance.now();
+
+        function step(now) {
+            // the first frame's timestamp can be earlier than start
+            const progress = Math.min(Math.max((now - start) / duration, 0), 1);
+            if (progress === 1) {
+                el.classList.remove("is-counting");
+                return;
+            }
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.dataset.count = Math.floor(eased * target).toLocaleString("en-GB") + suffix;
+            el.classList.add("is-counting");
             requestAnimationFrame(step);
-        } else {
-            el.textContent = target.toLocaleString() + suffix;
         }
+
+        requestAnimationFrame(step);
     }
 
-    requestAnimationFrame(step);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const statNumbers = document.querySelectorAll(".stat-card h3");
-
-    if (statNumbers.length === 0) return;
-
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
-
-            const el = entry.target;
-            const target = parseInt(el.textContent.replace(/[^0-9]/g, ""), 10);
-
-            if (Number.isFinite(target)) {
-                animateCountUp(el, target);
-            }
-
-            obs.unobserve(el); // only animate once
+            observer.unobserve(entry.target);
+            countUp(entry.target);
         });
     }, { threshold: 0.4 });
 
-    statNumbers.forEach(el => observer.observe(el));
-});
+    document.querySelectorAll(".stat dd").forEach(function (el) {
+        observer.observe(el);
+    });
+})();

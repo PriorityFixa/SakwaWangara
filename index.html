@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0c0a" media="(prefers-color-scheme: dark)">
 
-    <title>Sakwa Wangara | Leadership & Corporate Trainer</title>
+    <title>Sakwa Wangara | Leadership &amp; Corporate Trainer</title>
 
     <meta
         name="description"
@@ -14,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta
         property="og:title"
-        content="Sakwa Wangara | Leadership & Corporate Trainer"
+        content="Sakwa Wangara | Leadership &amp; Corporate Trainer"
     >
     <meta
         property="og:description"
@@ -22,919 +25,414 @@
     >
     <meta property="og:image" content="https://priorityfixa.github.io/SakwaWangara/images/social-preview.jpg">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Styles -->
+    <!-- Styles. Lettering uses each device's own system font, so no fonts are downloaded. -->
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/hero-slideshow.css">
     <link rel="stylesheet" href="css/effects.css">
 </head>
 
 <body>
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="header">
+<!-- ===== HEADER ===== -->
+
+<header class="header" id="header">
     <div class="container nav">
 
         <a href="#home" class="brand">
-            <div class="brand-logo">
-                <img
-                    src="images/hero/SakwaHero-small.webp"
-                    alt="Sakwa Wangara logo"
-                >
-            </div>
-
-            <div class="brand-text">
-                <strong>Sakwa Wangara</strong>
-                <span>Leadership & Corporate Trainer</span>
-            </div>
+            <img src="images/hero/SakwaHero-small.webp" alt="" width="36" height="36">
+            <span>Sakwa Wangara</span>
         </a>
 
-        <button
-            class="menu-button"
-            id="menuToggle"
-            type="button"
-            aria-label="Open navigation"
-            aria-expanded="false"
-        >
-            ☰
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16"/><path d="M3 15h16"/></svg>
         </button>
 
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Main">
             <a href="#about">About</a>
-            <a href="#services">Leadership</a>
-            <a href="#program">Programs</a>
-            <a href="#gallery">Training in Action</a>
-            <a href="#contact" class="nav-button">Book a Training</a>
+            <a href="#services">Training</a>
+            <a href="#approach">Approach</a>
+            <a href="#engagements">Recent Work</a>
+            <a href="#contact" class="button button-primary button-small">Book a Training</a>
         </nav>
 
     </div>
 </header>
 
 
-<main>
+<main id="main">
 
-<!-- =========================================================
-     HERO
-========================================================= -->
+<!-- ===== HERO ===== -->
 
 <section class="hero" id="home">
-
     <div class="container hero-grid">
 
         <div class="hero-content">
-
-            <span class="label">
-                LEADERSHIP DEVELOPMENT • CORPORATE TRAINING
-            </span>
-
             <h1>
                 Lead with clarity.
                 <span>Deliver lasting impact.</span>
             </h1>
 
             <p>
-                Practical leadership and corporate training experiences
-                designed to build stronger teams, develop confident leaders
-                and turn potential into performance.
+                Practical leadership and corporate training that builds
+                stronger teams, develops confident leaders and turns
+                potential into performance.
             </p>
 
             <div class="hero-buttons">
-                <a href="#services" class="button button-primary">
-                    Explore Leadership Training
-                </a>
-
-                <a href="#contact" class="button button-outline">
-                    Book a Session
-                </a>
+                <a href="#contact" class="button button-primary">Book a Training</a>
+                <a href="#services" class="button button-secondary">Explore Training</a>
             </div>
-
-            <div class="hero-note">
-                <span></span>
-                Leadership • Team Building • Professional Development
-            </div>
-
         </div>
-
 
         <div class="hero-photo">
-
-            <div class="photo-frame" id="">
-
-                <img
-                    class="hero-slide active"
-                    src="images/hero/SakwaHero.webp"
-                    alt="Sakwa Wangara facilitating a masterclass"
-                >
-
-                
-
-              
-
-            </div>
-
-            <div class="hero-card">
-                <strong>Leadership.</strong>
-                <span>Team Building.</span>
-                <span>Lasting Impact.</span>
-            </div>
-
+            <img
+                src="images/hero/SakwaHero.webp"
+                alt="Sakwa Wangara explaining a point during a masterclass"
+                width="1100"
+                height="1236"
+                fetchpriority="high"
+            >
         </div>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     ORGANISATIONS
-========================================================= -->
+<!-- ===== ORGANISATIONS ===== -->
 
-<section class="logos-section">
-
+<section class="logos" aria-labelledby="logos-title">
     <div class="container">
+        <h2 id="logos-title">Selected organisations Sakwa has trained</h2>
 
-        <div class="logos-title">
-            SELECTED ORGANISATIONS SAKWA HAS TRAINED
-        </div>
-
-        <div class="logo-window">
-
-            <div class="logo-track">
-
-                <!-- SET ONE -->
-                <div class="logo-set">
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/kenya-red-cross.png"
-                            alt="Kenya Red Cross"
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/somo.png"
-                            alt="SOMO"
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/kcc.png"
-                            alt="KCC"
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/karen-country-club.png"
-                            alt="Karen Country Club"
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/helb.png"
-                            alt="HELB"
-                        >
-                    </div>
-
-                </div>
-
-
-                <!-- SET TWO - DUPLICATE FOR LOOP -->
-                <div class="logo-set" aria-hidden="true">
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/kenya-red-cross.png"
-                            alt=""
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/somo.png"
-                            alt=""
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/kcc.png"
-                            alt=""
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/karen-country-club.png"
-                            alt=""
-                        >
-                    </div>
-
-                    <div class="client-logo">
-                        <img
-                            src="images/organisations/helb.png"
-                            alt=""
-                        >
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <p class="logos-note">
-            Training delivered across professional, service and institutional environments.
-        </p>
-
+        <ul class="logo-row">
+            <li><img src="images/organisations/kenya-red-cross.png" alt="Kenya Red Cross" width="520" height="232"></li>
+            <li><img src="images/organisations/somo.png" alt="SOMO" width="520" height="232"></li>
+            <li><img src="images/organisations/kcc.png" alt="New Kenya Co-operative Creameries" width="520" height="232"></li>
+            <li><img src="images/organisations/karen-country-club.png" alt="Karen Country Club" width="520" height="232"></li>
+            <li><img src="images/organisations/helb.png" alt="HELB" width="520" height="232"></li>
+        </ul>
     </div>
-
 </section>
 
-<!-- =========================================================
-     ABOUT
-========================================================= -->
+
+<!-- ===== ABOUT ===== -->
 
 <section class="section about" id="about">
+    <div class="container about-grid">
 
-    <div class="container">
+        <h2 class="large-heading">
+            Great leadership is not just about knowing what to do.
+            It is about enabling people to do it.
+        </h2>
 
-        <div class="section-number">
-            01 / ABOUT
-        </div>
+        <div class="about-text">
+            <p>
+                Sakwa Wangara is a leadership and corporate trainer who
+                helps organisations develop stronger leaders, more
+                effective teams and professionals who are equipped to
+                perform with confidence.
+            </p>
 
-        <div class="about-grid">
+            <p>
+                He is a certified human resource professional
+                (SPHRi, <span class="nowrap">CHRP-K</span>) with more than 23 years of professional
+                experience.
+            </p>
 
-            <div>
-                <h2 class="large-heading">
-                    Great leadership is not just about knowing what to do.
-                    <span>It is about enabling people to do it.</span>
-                </h2>
-            </div>
+            <p>
+                His approach combines leadership development, experiential
+                learning, team building and practical workplace
+                application, so that learning moves beyond theory into
+                behaviour and performance.
+            </p>
 
-            <div class="about-text">
-
-                <p>
-                    Sakwa Wangara is a leadership and corporate trainer
-                    who helps organisations develop stronger leaders,
-                    more effective teams and professionals who are
-                    equipped to perform with confidence.
-                </p>
-
-                <p>
-                    He is a certified human resource professional
-                    (SPHRi, CHRP-K) with more than 23 years of
-                    professional experience.
-                </p>
-
-                <p>
-                    His approach combines leadership development,
-                    experiential learning, team building and practical
-                    workplace application — creating learning experiences
-                    that move beyond theory into behaviour and performance.
-                </p>
-
-                <p>
-                    Alongside leadership development, Sakwa delivers
-                    specialist programmes in performance management,
-                    customer service, professional etiquette,
-                    interpersonal skills and workplace communication.
-                    He also moderates conferences and speaks on panels.
-                </p>
-
-                <a href="#contact" class="text-link">
-                    Discuss your leadership needs →
-                </a>
-
-            </div>
-
+            <p>
+                He also delivers specialist programmes in performance
+                management, customer service, professional etiquette,
+                interpersonal skills and workplace communication,
+                moderates conferences and speaks on panels.
+            </p>
         </div>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     SERVICES
-========================================================= -->
+<!-- ===== TRAINING =====
+     Tapping a row opens the enquiry form with that programme chosen.
+     data-programme must match an option in the form's programme list. -->
 
-<section class="section services" id="services">
-
+<section class="section section-grouped" id="services">
     <div class="container">
 
         <div class="section-heading">
-
-            <div>
-                <span class="label">
-                    02 / LEADERSHIP & TRAINING
-                </span>
-
-                <h2>
-                    Develop leaders.
-                    <span>Build stronger teams.</span>
-                </h2>
-            </div>
-
+            <h2>Develop leaders. Build stronger teams.</h2>
             <p>
-                Practical development experiences designed to strengthen
-                leadership capability, team performance and the professional
-                behaviours that shape successful organisations.
+                Practical training that strengthens leadership, team
+                performance and professional behaviour. Choose a programme
+                to enquire about it.
             </p>
-
         </div>
 
-
-        <div class="service-grid">
-
-            <article class="service-card featured">
-
-                <span class="service-number">01</span>
-
-                <h3>
-                    Leadership
-                    Development
-                </h3>
-
-                <p>
-                    Develop confident, accountable and purpose-driven
-                    leaders who can align people, make better decisions
-                    and translate strategy into action.
-                </p>
-
-                <a href="#contact">
-                    Discuss leadership training →
+        <ul class="grouped-list">
+            <li>
+                <a class="service-row" href="#contact" data-programme="Leadership Development">
+                    <h3>Leadership Development</h3>
+                    <p>Develop confident, accountable and purpose-driven leaders who can align people, make better decisions and translate strategy into action.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-
-            <article class="service-card">
-
-                <span class="service-number">02</span>
-
-                <h3>
-                    C-Suite & Executive
-                    Leadership
-                </h3>
-
-                <p>
-                    Leadership experiences designed to strengthen
-                    strategic thinking, alignment, communication and
-                    leadership effectiveness at senior levels.
-                </p>
-
-                <a href="#contact">
-                    Request leadership training →
+            </li>
+            <li>
+                <a class="service-row" href="#contact" data-programme="C-Suite &amp; Executive Leadership">
+                    <h3>C-Suite &amp; Executive Leadership</h3>
+                    <p>Strengthen strategic thinking, alignment, communication and leadership effectiveness at senior levels.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-
-            <article class="service-card">
-
-                <span class="service-number">03</span>
-
-                <h3>
-                    Team Building &
-                    Facilitation
-                </h3>
-
-                <p>
-                    Experiential and engaging team experiences that
-                    strengthen collaboration, trust, communication
-                    and shared accountability.
-                </p>
-
-                <a href="#contact">
-                    Build your team →
+            </li>
+            <li>
+                <a class="service-row" href="#contact" data-programme="Team Building &amp; Facilitation">
+                    <h3>Team Building &amp; Facilitation</h3>
+                    <p>Experiential and engaging team experiences that strengthen collaboration, trust, communication and shared accountability.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-
-            <article class="service-card">
-
-                <span class="service-number">04</span>
-
-                <h3>
-                    Customer Service
-                    Excellence
-                </h3>
-
-                <p>
-                    Practical customer-experience training that helps
-                    teams understand expectations, agree clear service
-                    standards and deliver them consistently.
-                </p>
-
-                <a href="#contact">
-                    Request training →
+            </li>
+            <li>
+                <a class="service-row" href="#contact" data-programme="Customer Service Excellence">
+                    <h3>Customer Service Excellence</h3>
+                    <p>Practical customer-experience training that helps teams understand expectations, agree clear service standards and deliver them consistently.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-
-            <article class="service-card">
-
-                <span class="service-number">05</span>
-
-                <h3>
-                    Professional Etiquette
-                    & Communication
-                </h3>
-
-                <p>
-                    Professional conduct, interpersonal skills,
-                    communication and workplace etiquette that help
-                    people represent themselves and their organisations
-                    with confidence.
-                </p>
-
-                <a href="#contact">
-                    Discuss your needs →
+            </li>
+            <li>
+                <a class="service-row" href="#contact" data-programme="Professional Etiquette &amp; Communication">
+                    <h3>Professional Etiquette &amp; Communication</h3>
+                    <p>Professional conduct, interpersonal skills, communication and workplace etiquette that help people represent themselves and their organisations with confidence.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-
-            <article class="service-card">
-
-                <span class="service-number">06</span>
-
-                <h3>
-                    Performance
-                    Management
-                </h3>
-
-                <p>
-                    Help managers set measurable targets and run fair
-                    appraisals, scoring against KPIs and evidence
-                    rather than impressions.
-                </p>
-
-                <a href="#contact">
-                    Improve performance reviews →
+            </li>
+            <li>
+                <a class="service-row" href="#contact" data-programme="Performance Management">
+                    <h3>Performance Management</h3>
+                    <p>Help managers set measurable targets and run fair appraisals, scoring against KPIs and evidence rather than impressions.</p>
+                    <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
                 </a>
-
-            </article>
-
-        </div>
+            </li>
+        </ul>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     FEATURED PROGRAM
-========================================================= -->
+<!-- ===== FEATURED PROGRAMME ===== -->
 
-<section class="section program" id="program">
-
+<section class="section" id="program">
     <div class="container program-grid">
 
         <div class="program-photo">
             <img
                 src="images/featured-programme.jpg"
                 alt="Sakwa Wangara presenting to a group during a training session"
+                width="1000"
+                height="1333"
                 loading="lazy"
             >
         </div>
 
-
         <div class="program-content">
-
-            <span class="label">
-                FEATURED LEADERSHIP PROGRAMME
-            </span>
-
-            <h2>
-                Leadership &
-                <span>Team Building</span>
-            </h2>
+            <h2>Leadership &amp; Team Building</h2>
 
             <p>
-                Experiential leadership and team development designed
-                to strengthen leadership teams, improve collaboration
-                and create practical pathways from learning to action.
+                The featured programme strengthens leadership teams,
+                improves collaboration and creates practical pathways from
+                learning to action.
             </p>
 
+            <ul class="program-list">
+                <li>Strategic Leadership Alignment</li>
+                <li>Team Dynamics &amp; Collaboration</li>
+                <li>Experiential Learning</li>
+                <li>Leadership Application &amp; Follow-Up</li>
+            </ul>
 
-            <div class="program-list">
-
-                <div>
-                    <strong>01</strong>
-                    <span>Strategic Leadership Alignment</span>
-                </div>
-
-                <div>
-                    <strong>02</strong>
-                    <span>Team Dynamics & Collaboration</span>
-                </div>
-
-                <div>
-                    <strong>03</strong>
-                    <span>Experiential Learning</span>
-                </div>
-
-                <div>
-                    <strong>04</strong>
-                    <span>Leadership Application & Follow-Up</span>
-                </div>
-
-            </div>
-
-            <a href="#contact" class="button button-primary">
-                Build a Stronger Leadership Team
-            </a>
-
+            <a href="#contact" class="button button-secondary" data-programme="Team Building &amp; Facilitation">Enquire About This Programme</a>
         </div>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     APPROACH
-========================================================= -->
+<!-- ===== APPROACH ===== -->
 
-<section class="section approach">
-
+<section class="section section-grouped" id="approach">
     <div class="container">
 
-        <div class="section-number">
-            03 / DEVELOPMENT APPROACH
-        </div>
-
-        <div class="section-heading approach-heading">
-
-            <div>
-                <h2>
-                    From assessment
-                    <span>to lasting impact.</span>
-                </h2>
-            </div>
-
+        <div class="section-heading">
+            <h2>From assessment to lasting impact.</h2>
             <p>
-                Leadership and team development programmes are structured
-                around practical needs, experiential learning, application
-                and measurable progress.
+                Every programme is structured around practical needs,
+                experiential learning, application and measurable progress.
             </p>
-
         </div>
 
-
-        <div class="approach-grid">
-
-            <div class="approach-item">
-                <span>01</span>
+        <ol class="approach-grid">
+            <li class="approach-item">
                 <h3>Understand</h3>
-                <p>
-                    Understand strategy, team dynamics and baseline
-                    behaviours before the programme begins.
-                </p>
-            </div>
-
-            <div class="approach-item">
-                <span>02</span>
+                <p>Understand strategy, team dynamics and baseline behaviours before the programme begins.</p>
+            </li>
+            <li class="approach-item">
                 <h3>Design</h3>
-                <p>
-                    Design a tailored development experience around
-                    identified needs and desired behaviours.
-                </p>
-            </div>
-
-            <div class="approach-item">
-                <span>03</span>
+                <p>Design a tailored development experience around identified needs and desired behaviours.</p>
+            </li>
+            <li class="approach-item">
                 <h3>Facilitate</h3>
-                <p>
-                    Engage participants through experiential sessions
-                    that encourage collaboration, reflection and growth.
-                </p>
-            </div>
-
-            <div class="approach-item">
-                <span>04</span>
+                <p>Engage participants through experiential sessions that encourage collaboration, reflection and growth.</p>
+            </li>
+            <li class="approach-item">
                 <h3>Measure</h3>
-                <p>
-                    Capture insights, outcomes and recommendations
-                    to understand progress and opportunities.
-                </p>
-            </div>
-
-            <div class="approach-item">
-                <span>05</span>
+                <p>Capture insights, outcomes and recommendations to understand progress and opportunities.</p>
+            </li>
+            <li class="approach-item">
                 <h3>Follow Through</h3>
-                <p>
-                    Reinforce actions and measure progress so learning
-                    continues beyond the training room.
-                </p>
-            </div>
-
-        </div>
+                <p>Reinforce actions and measure progress so learning continues beyond the training room.</p>
+            </li>
+        </ol>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     TRAINING IN ACTION / PORTFOLIO
-     (now dynamic — photos load from data/events.json via
-     js/events.js, so new photos are added there, not here)
-========================================================= -->
+<!-- ===== RECENT WORK =====
+     Cards load from data/events.json through js/events.js,
+     so new events and photos are added there, not here. -->
 
-<section class="section gallery" id="gallery">
-
+<section class="section" id="engagements">
     <div class="container">
 
-        <div class="section-heading">
-
-            <div>
-                <span class="label">
-                    04 / TRAINING IN ACTION
-                </span>
-
-                <h2>
-                    Leadership is developed
-                    <span>through experience.</span>
-                </h2>
-            </div>
-
+        <div class="section-heading" id="gallery">
+            <h2>Leadership is developed through experience.</h2>
             <p>
-                Real moments from leadership development, team building
-                and professional training sessions facilitated by
-                Sakwa Wangara.
+                Recent training sessions, summits and panels with
+                organisations across the region. Open a photo to see more.
             </p>
-
-        </div>
-
-        <div id="event-gallery" class="event-photo-grid"></div>
-
-        <div class="gallery-statement">
-            <span></span>
-
-            <p>
-                The goal is simple:
-                <strong>
-                    turn professional standards into everyday behaviour.
-                </strong>
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================================
-     RECENT ENGAGEMENTS
-     (also dynamic — cards load from the same data/events.json)
-========================================================= -->
-
-<section class="section engagements" id="engagements">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div>
-                <span class="label">
-                    04B / RECENT ENGAGEMENTS
-                </span>
-
-                <h2>
-                    Recent work with
-                    <span>organisations across the region.</span>
-                </h2>
-            </div>
-
-            <p>
-                A running record of leadership, team building and
-                professional development programmes recently delivered.
-            </p>
-
         </div>
 
         <div id="event-list" class="engagement-grid"></div>
 
     </div>
-
 </section>
 
 
-<!-- =========================================================
-     IMPACT STATISTICS
-========================================================= -->
+<!-- ===== IMPACT ===== -->
 
-<section class="section stats">
-
+<section class="section section-grouped" aria-labelledby="impact-title">
     <div class="container">
 
         <div class="section-heading">
+            <h2 id="impact-title">Trusted by organisations. Focused on results.</h2>
+        </div>
 
-            <div>
-                <span class="label">05 / IMPACT</span>
-
-                <h2>
-                    Trusted by organisations.
-                    <span>Focused on results.</span>
-                </h2>
+        <dl class="stats-grid">
+            <div class="stat">
+                <dt>Professionals trained</dt>
+                <dd>5,000+</dd>
             </div>
+            <div class="stat">
+                <dt>Workshops facilitated</dt>
+                <dd>200+</dd>
+            </div>
+            <div class="stat">
+                <dt>Organisations served</dt>
+                <dd>50+</dd>
+            </div>
+            <div class="stat">
+                <dt>Years of professional experience</dt>
+                <dd>23+</dd>
+            </div>
+        </dl>
 
+    </div>
+</section>
+
+
+<!-- ===== WHO WE SERVE ===== -->
+
+<section class="section">
+    <div class="container audience-grid">
+
+        <div class="section-heading">
+            <h2>Developing the people who move organisations forward.</h2>
             <p>
-                Helping organisations strengthen leadership,
-                improve teamwork and build high-performing cultures.
+                For organisations that want stronger leaders, more
+                effective teams and professionals who deliver with
+                confidence.
             </p>
-
         </div>
 
-        <div class="stats-grid">
-
-            <div class="stat-card">
-                <h3>5000+</h3>
-                <p>Professionals Trained</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>200+</h3>
-                <p>Workshops Facilitated</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>50+</h3>
-                <p>Organisations Served</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>23+</h3>
-                <p>Years Professional Experience</p>
-            </div>
-
-        </div>
+        <ul class="audience-list">
+            <li>Executives &amp; C-Suite Leaders</li>
+            <li>Leadership Teams</li>
+            <li>Corporate Teams</li>
+            <li>Emerging Leaders</li>
+            <li>Customer-Facing Teams</li>
+            <li>Professional Staff</li>
+            <li>Institutions</li>
+            <li>Organisational Workshops</li>
+        </ul>
 
     </div>
-
-</section>
-<!-- =========================================================
-     WHO WE SERVE
-========================================================= -->
-
-<section class="section audience">
-
-    <div class="container">
-
-        <span class="label">
-            05 / WHO WE SERVE
-        </span>
-
-        <h2>
-            Developing the people
-            <span>who move organisations forward.</span>
-        </h2>
-
-        <p class="audience-intro">
-            Leadership development and corporate training for
-            organisations that want stronger leaders, more effective
-            teams and professionals who deliver with confidence.
-        </p>
-
-
-        <div class="audience-list">
-
-            <span>Executives & C-Suite Leaders</span>
-            <span>Leadership Teams</span>
-            <span>Corporate Teams</span>
-            <span>Emerging Leaders</span>
-            <span>Customer-Facing Teams</span>
-            <span>Professional Staff</span>
-            <span>Institutions</span>
-            <span>Organisational Workshops</span>
-
-        </div>
-
-    </div>
-
 </section>
 
 
-<!-- =========================================================
-     CONTACT / ENQUIRY
-========================================================= -->
+<!-- ===== CONTACT ===== -->
 
-<section class="section contact" id="contact">
-
+<section class="section section-grouped" id="contact">
     <div class="container contact-grid">
 
-
-        <!-- LEFT SIDE -->
         <div class="contact-info">
-
-            <span class="label">
-                LET'S BUILD STRONGER LEADERS
-            </span>
-
-            <h2>
-                Turn leadership potential
-                <span>into performance.</span>
-            </h2>
+            <h2>Turn leadership potential into performance.</h2>
 
             <p>
-                Planning a leadership development programme,
-                executive session, team-building experience or
-                professional development workshop?
+                Planning a leadership programme, executive session,
+                team-building experience or professional development
+                workshop? Send an enquiry, or contact Sakwa directly.
             </p>
 
-            <p>
-                Complete the enquiry form and let's discuss what
-                your organisation needs.
-            </p>
-
-
-            <div class="contact-details">
-
-                <div>
-                    <small>PHONE</small>
-                    <a href="tel:+254738623727">0738 623 727</a>
-                </div>
-
-                <div>
-                    <small>WHATSAPP</small>
-                    <a href="https://wa.me/254738623727" target="_blank" rel="noopener">Chat on WhatsApp</a>
-                </div>
-
-                <div>
-                    <small>EMAIL</small>
-                    <a href="mailto:sakwawangara@gmail.com">sakwawangara@gmail.com</a>
-                </div>
-
-                <div>
-                    <small>TRAINER</small>
-                    <strong>Sakwa Wangara</strong>
-                </div>
-
-                <div>
-                    <small>LINKEDIN</small>
-                    <strong>
-                        <a href="https://www.linkedin.com/in/chrp-chris-sakwa-wangara-sphri/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-                    </strong>
-                </div>
-
-                <div>
-                    <small>PRIMARY FOCUS</small>
-                    <strong>
-                        Leadership • Team Building • Professional Development
-                    </strong>
-                </div>
-
-                <div>
-                    <small>ADDITIONAL PROGRAMMES</small>
-                    <strong>
-                        Performance Management • Customer Service • Etiquette • Communication
-                    </strong>
-                </div>
-
-            </div>
-
+            <ul class="grouped-list contact-list">
+                <li>
+                    <a href="tel:+254738623727">
+                        <span>Phone</span>
+                        <strong>0738 623 727</strong>
+                        <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/254738623727" target="_blank" rel="noopener">
+                        <span>WhatsApp</span>
+                        <strong>Chat on WhatsApp</strong>
+                        <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="mailto:sakwawangara@gmail.com">
+                        <span>Email</span>
+                        <strong>sakwawangara@gmail.com</strong>
+                        <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/chrp-chris-sakwa-wangara-sphri/" target="_blank" rel="noopener">
+                        <span>LinkedIn</span>
+                        <strong>Connect on LinkedIn</strong>
+                        <svg class="chevron" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
+                    </a>
+                </li>
+            </ul>
         </div>
 
-
-        <!-- RIGHT SIDE FORM -->
         <div class="form-box">
-
-            <div class="form-heading">
-
-                <span class="label">
-                    TRAINING ENQUIRY
-                </span>
-
-                <h3>
-                    Request a Training Programme
-                </h3>
-
-                <p>
-                    Tell us about your organisation and the training
-                    support you are looking for.
-                </p>
-
-            </div>
-
+            <h3>Request a training programme</h3>
+            <p class="form-hint">Fields marked * are required.</p>
 
             <form id="trainingEnquiryForm">
 
@@ -942,7 +440,7 @@
 
                     <div class="form-field">
                         <label for="name">
-                            Name <span>*</span>
+                            Name <span aria-hidden="true">*</span>
                         </label>
 
                         <input
@@ -955,26 +453,24 @@
                         >
                     </div>
 
-
                     <div class="form-field">
                         <label for="organisation">
-                            Organisation <span>*</span>
+                            Organisation <span aria-hidden="true">*</span>
                         </label>
 
                         <input
                             type="text"
                             id="organisation"
                             name="organisation"
-                            placeholder="Organisation / Company name"
+                            placeholder="Company or institution"
                             autocomplete="organization"
                             required
                         >
                     </div>
 
-
                     <div class="form-field">
                         <label for="email">
-                            Email <span>*</span>
+                            Email <span aria-hidden="true">*</span>
                         </label>
 
                         <input
@@ -986,7 +482,6 @@
                             required
                         >
                     </div>
-
 
                     <div class="form-field">
                         <label for="phone">
@@ -1002,10 +497,9 @@
                         >
                     </div>
 
-
                     <div class="form-field">
                         <label for="trainingProgramme">
-                            Training Programme <span>*</span>
+                            Training Programme <span aria-hidden="true">*</span>
                         </label>
 
                         <select
@@ -1047,7 +541,6 @@
                         </select>
                     </div>
 
-
                     <div class="form-field">
                         <label for="participants">
                             Number of Participants
@@ -1056,12 +549,12 @@
                         <input
                             type="number"
                             id="participants"
+                            inputmode="numeric"
                             name="participants"
                             min="1"
                             placeholder="e.g. 25"
                         >
                     </div>
-
 
                     <div class="form-field">
                         <label for="preferredDate">
@@ -1075,22 +568,20 @@
                         >
                     </div>
 
-
                     <div class="form-field full">
                         <label for="message">
-                            Message / Training Requirements
+                            What would you like the training to achieve?
                         </label>
 
                         <textarea
                             id="message"
                             name="message"
                             rows="5"
-                            placeholder="Tell us about your training objectives, audience, preferred format or any other requirements."
+                            placeholder="Your goals, who will attend and the format you prefer"
                         ></textarea>
                     </div>
 
                 </div>
-
 
                 <div class="form-submit">
 
@@ -1098,100 +589,57 @@
                         type="submit"
                         class="button button-primary"
                     >
-                        Submit Training Enquiry
+                        Send Enquiry
                     </button>
 
                     <p>
                         Your information will be used only to respond
-                        to your training enquiry. See our <a href="privacy.html" style="text-decoration:underline">privacy notice</a>.
+                        to your training enquiry. See our <a href="privacy.html">privacy notice</a>.
                     </p>
 
                 </div>
 
             </form>
 
-
-            <div
-                id="formStatus"
-                class="form-status"
-                role="status"
-                aria-live="polite"
-            ></div>
-
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
         </div>
 
     </div>
-
 </section>
 
 </main>
 
 
-<!-- =========================================================
-     FOOTER
-========================================================= -->
+<!-- ===== FOOTER ===== -->
 
 <footer class="footer">
-
     <div class="container">
+        <p>
+            <strong>Sakwa Wangara</strong><br>
+            Leadership &amp; Corporate Trainer, SPHRi, <span class="nowrap">CHRP-K</span>
+        </p>
 
-        <div class="footer-top">
+        <nav aria-label="Footer">
+            <a href="tel:+254738623727">Call</a>
+            <a href="https://wa.me/254738623727" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:sakwawangara@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/chrp-chris-sakwa-wangara-sphri/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
 
-            <div class="footer-brand">
-
-                <div class="brand-logo">
-                    <img
-                        src="images/logo-.png"
-                        alt="Sakwa Wangara logo"
-                    >
-                </div>
-
-                <div>
-                    <strong>Sakwa Wangara</strong>
-                    <span>Leadership & Corporate Trainer | SPHRi, CHRP-K</span>
-                </div>
-
-            </div>
-
-
-            <p>
-                Professional development that moves from
-                learning to application.
-            </p>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <span>
-                © 2026 Sakwa Wangara. All rights reserved.
-            </span>
-
-            <div>
-                <a href="tel:+254738623727">Call</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="https://wa.me/254738623727" target="_blank" rel="noopener">WhatsApp</a>
-                <a href="mailto:sakwawangara@gmail.com">Email</a>
-                <a href="https://www.linkedin.com/in/chrp-chris-sakwa-wangara-sphri/" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
-
-        </div>
-
+        <p class="copyright">© 2026 Sakwa Wangara. All rights reserved.</p>
     </div>
-
 </footer>
 
 
 <!-- JavaScript -->
 <script src="js/main.js"></script>
 <script src="js/events.js" defer></script>
-<script src="js/hero-slideshow.js" defer></script>
-       <script src="js/stats-countup.js" defer></script>
+<script src="js/stats-countup.js" defer></script>
 
-  <!-- Smooth scrolling and scroll animations -->
-  <script src="js/lenis.min.js" defer></script>
-  <script src="js/smooth-scroll.js" defer></script>
-  <script src="js/effects.js" defer></script>
+<!-- Smooth scrolling and scroll animations -->
+<script src="js/lenis.min.js" defer></script>
+<script src="js/smooth-scroll.js" defer></script>
+<script src="js/effects.js" defer></script>
 </body>
 </html>

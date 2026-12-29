@@ -4,7 +4,6 @@
  *
  * 1. The hero headline rises in word by word, then its gold line shines once.
  * 2. The About statement lights up word by word as you scroll.
- * 3. A gold light follows the mouse across the training and engagement cards.
  *
  * Visitors who ask their device for less motion see the normal page.
  */
@@ -116,17 +115,4 @@
         light();
     }
 
-
-    /* ---------- 3. Card light ---------- */
-
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        // Listens on the page, so cards added later by events.js work too.
-        document.addEventListener('pointermove', event => {
-            const card = event.target.closest && event.target.closest('.service-card, .engagement-card');
-            if (!card) return;
-            const box = card.getBoundingClientRect();
-            card.style.setProperty('--fx-x', `${Math.round(event.clientX - box.left)}px`);
-            card.style.setProperty('--fx-y', `${Math.round(event.clientY - box.top)}px`);
-        }, { passive: true });
-    }
 })();

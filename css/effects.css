@@ -1,13 +1,8 @@
 /* =========================================================
    EFFECTS
-   Motion inspired by React Bits, written in plain CSS.
-   Works with js/effects.js. Colours come from style.css.
-   To remove everything here, delete the css/effects.css and
-   js/effects.js lines from index.html.
+   Works with js/effects.js and js/stats-countup.js.
+   All of it is off for visitors who ask for less motion.
 ========================================================= */
-
-
-/* ---------- Headline: words rise in, then a gold shine ---------- */
 
 fx-word {
     display: inline-block;
@@ -26,13 +21,14 @@ fx-word {
     to { opacity: 1; }
 }
 
+/* One pass of light across the gold line */
 .hero-content h1 span.fx-shine {
     color: transparent;
     background: linear-gradient(
         105deg,
-        var(--gold-light) 42%,
-        #fff6e0 50%,
-        var(--gold-light) 58%
+        var(--accent) 42%,
+        var(--shine) 50%,
+        var(--accent) 58%
     ) 100% 0 / 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -43,112 +39,15 @@ fx-word {
     to { background-position: 0 0; }
 }
 
+/* The moving number, drawn over the real one */
+.stat dd.is-counting {
+    position: relative;
+    color: transparent;
+}
 
-/* ---------- Stage light behind Sakwa's photo ---------- */
-
-.photo-frame::before,
-.photo-frame::after {
-    content: "";
+.stat dd.is-counting::after {
+    content: attr(data-count) / "";
     position: absolute;
-    pointer-events: none;
-}
-
-.photo-frame::before { /* warm glow behind him */
-    inset: -10%;
-    background: radial-gradient(
-        closest-side,
-        rgba(223,189,118,0.40),
-        rgba(197,154,74,0.14) 55%,
-        transparent
-    );
-    animation: fx-glow 9s ease-in-out infinite alternate;
-}
-
-.photo-frame::after { /* beam from above, swaying slowly */
-    left: -50%;
-    top: -12%;
-    width: 200%;
-    height: 135%;
-    background: conic-gradient(
-        from 180deg at 50% 0,
-        rgba(255,232,184,0.20),
-        transparent 24deg 336deg,
-        rgba(255,232,184,0.20)
-    );
-    transform-origin: 50% 0;
-    transform: rotate(-9deg);
-    animation: fx-beam 14s ease-in-out infinite alternate;
-}
-
-@keyframes fx-glow {
-    from { transform: translate(-7%, 5%) scale(0.92); opacity: 0.75; }
-    to { transform: translate(7%, -5%) scale(1.08); opacity: 1; }
-}
-
-@keyframes fx-beam {
-    to { transform: rotate(9deg); }
-}
-
-
-/* ---------- Gold light follows the mouse on cards ---------- */
-
-@media (hover: hover) and (pointer: fine) {
-    .service-card,
-    .engagement-card {
-        position: relative;
-        isolation: isolate;
-    }
-
-    .service-card::before,
-    .engagement-card::before,
-    .service-card::after,
-    .engagement-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.35s ease;
-    }
-
-    .service-card::before,
-    .engagement-card::before {
-        z-index: -1;
-        background: radial-gradient(
-            380px circle at var(--fx-x, 50%) var(--fx-y, 0),
-            rgba(197,154,74,0.20),
-            transparent 70%
-        );
-    }
-
-    .service-card::after,
-    .engagement-card::after { /* the edge nearest the mouse lights up */
-        padding: 1px;
-        background: radial-gradient(
-            240px circle at var(--fx-x, 50%) var(--fx-y, 0),
-            var(--gold-light),
-            transparent 75%
-        );
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    }
-
-    .service-card:hover::before,
-    .service-card:hover::after,
-    .engagement-card:hover::before,
-    .engagement-card:hover::after {
-        opacity: 1;
-    }
-}
-
-
-/* ---------- Visitors who ask for less motion ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-    .photo-frame::before,
-    .photo-frame::after {
-        animation: none;
-        transform: none;
-    }
+    inset: 0 auto auto 0;
+    color: var(--label);
 }

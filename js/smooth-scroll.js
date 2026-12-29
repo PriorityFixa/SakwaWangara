@@ -20,20 +20,16 @@
 
   // Blocks that fade up on scroll. Blocks that sit side by side follow each other.
   const REVEAL = [
-    '.logos-title',
-    '.section-number',
-    '.about-grid > div',
-    '.section-heading > *',
-    '.service-card',
+    '.logo-row',
+    '.about-text',
+    '.section-heading',
+    '.grouped-list',
     '.program-photo',
     '.program-content',
     '.approach-item',
-    '.gallery-statement',
-    '.gallery-photo',
     '.engagement-card',
-    '.stat-card',
-    '.audience > .container > *',
-    '.contact-info',
+    '.stats-grid',
+    '.audience-list',
     '.form-box',
   ];
 
@@ -118,7 +114,7 @@
       // A paused animation holds the block at its first frame. Nothing is left
       // behind once it has played, so hover effects keep working.
       const animation = el.animate(
-        [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
+        [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
         { duration: 700, delay: Math.min(place, 4) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
       );
       animation.pause();
@@ -130,7 +126,7 @@
   prepare(document);
 
   // Event photos and cards are added after the page loads.
-  document.querySelectorAll('#event-gallery, #event-list').forEach((list) => {
+  document.querySelectorAll('#event-list').forEach((list) => {
     new MutationObserver(() => prepare(list)).observe(list, { childList: true });
   });
 

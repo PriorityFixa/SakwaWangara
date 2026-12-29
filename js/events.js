@@ -7,10 +7,7 @@
  *   data/events.json
  *
  * Renders:
- *   1. Training in Action gallery -> #event-gallery
- *      (only events that have at least one photo)
- *
- *   2. Recent Engagements -> #event-list
+ *   Recent Work -> #event-list
  *      (all events; shows a cover photo when available,
  *      a "view all" link when there's more than one photo,
  *      and a quiet placeholder when there are none yet)
@@ -75,44 +72,6 @@ function getImages(event) {
 
 
 /* ============================================================
-   GALLERY — TRAINING IN ACTION
-   (only events that actually have photos)
-============================================================ */
-
-function renderGallery(events, container) {
-    container.innerHTML = '';
-
-    const photoEvents = events.filter(event => getImages(event).length > 0);
-
-    if (photoEvents.length === 0) {
-        container.innerHTML = `<div class="events-empty">Training photos will appear here soon.</div>`;
-        return;
-    }
-
-    photoEvents.forEach((event, index) => {
-        const images = getImages(event);
-        const number = String(index + 1).padStart(2, '0');
-
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'gallery-photo gallery-photo-button';
-        button.setAttribute('aria-label', `View photos from ${event.type} with ${event.client}`);
-
-        button.innerHTML = `
-            <img src="${escapeHTML(images[0])}" alt="${escapeHTML(event.type)} with ${escapeHTML(event.client)}" loading="lazy">
-            <div class="photo-label">
-                <span>${number}</span>
-                <strong>${escapeHTML(event.label || event.type)}</strong>
-            </div>
-        `;
-
-        button.addEventListener('click', () => openLightbox(event.id, 0));
-        container.appendChild(button);
-    });
-}
-
-
-/* ============================================================
    RECENT ENGAGEMENTS
    (all events — cover photo when available, placeholder
    when not, "view all" link only when there's more than one)
@@ -140,7 +99,7 @@ function renderEngagements(events, container) {
             ? `<p class="engagement-outcome"><strong>Outcome:</strong> ${escapeHTML(event.outcome)}</p>`
             : '';
         const quote = event.quote
-            ? `<p class="engagement-quote">"${escapeHTML(event.quote)}"</p>`
+            ? `<p class="engagement-quote">“${escapeHTML(event.quote)}”</p>`
             : '';
 
         const cover = images.length > 0
@@ -154,7 +113,7 @@ function renderEngagements(events, container) {
         const viewAllLink = images.length > 1
             ? `
                 <button type="button" class="engagement-photos-link" data-event-id="${escapeHTML(event.id)}">
-                    View all ${images.length} photos →
+                    View All ${images.length} Photos
                 </button>
               `
             : '';
@@ -163,9 +122,10 @@ function renderEngagements(events, container) {
             ${cover}
             <div class="engagement-body">
                 <span class="engagement-meta">
-                    ${escapeHTML(formatDate(event.date))} · ${escapeHTML(event.location || '')}${participants}
+                    ${escapeHTML(formatDate(event.date))}${event.location ? ` · ${escapeHTML(event.location)}` : ''}${participants}
                 </span>
-                <h3>${escapeHTML(event.type || 'Training Engagement')}<br>${escapeHTML(event.client || '')}</h3>
+                <h3>${escapeHTML(event.type || 'Training Engagement')}</h3>
+                <p class="engagement-client">${escapeHTML(event.client || '')}</p>
                 ${blurb}
                 ${outcome}
                 ${quote}
@@ -195,16 +155,19 @@ function renderEngagements(events, container) {
 function buildLightboxDom() {
     if (document.getElementById('event-lightbox')) return;
 
-    const overlay = document.createElement('div');
+    // A <dialog> keeps keyboard focus inside, closes with Escape and
+    // returns focus to the photo that opened it.
+    const overlay = document.createElement('dialog');
+    overlay.setAttribute('aria-label', 'Photos');
     overlay.id = 'event-lightbox';
     overlay.className = 'lightbox-overlay';
 
     overlay.innerHTML = `
-        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-        <button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="lightbox-close" aria-label="Close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg></button>
+        <button type="button" class="lightbox-prev" aria-label="Previous photo"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m14 4-7 7 7 7"/></svg></button>
         <img class="lightbox-image" src="" alt="">
-        <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
-        <div class="lightbox-caption"></div>
+        <button type="button" class="lightbox-next" aria-label="Next photo"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7"/></svg></button>
+        <div class="lightbox-caption" aria-live="polite"></div>
     `;
 
     document.body.appendChild(overlay);
@@ -218,10 +181,25 @@ function buildLightboxDom() {
     });
 
     document.addEventListener('keydown', event => {
-        if (!overlay.classList.contains('open')) return;
-        if (event.key === 'Escape') closeLightbox();
+        if (!overlay.open) return;
         if (event.key === 'ArrowLeft') stepLightbox(-1);
         if (event.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    // Swipe left or right on touch screens
+    let swipeStart = null;
+    overlay.addEventListener('touchstart', event => {
+        swipeStart = event.touches.length === 1 ? event.touches[0].clientX : null;
+    }, { passive: true });
+    overlay.addEventListener('touchend', event => {
+        if (swipeStart === null) return;
+        const distance = event.changedTouches[0].clientX - swipeStart;
+        swipeStart = null;
+        if (Math.abs(distance) > 50) stepLightbox(distance < 0 ? 1 : -1);
+    }, { passive: true });
+
+    overlay.addEventListener('close', () => {
+        document.body.style.overflow = '';
     });
 }
 
@@ -244,18 +222,14 @@ function openLightbox(eventId, index = 0) {
     const overlay = document.getElementById('event-lightbox');
     if (!overlay) return;
 
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-
     updateLightboxImage();
+    document.body.style.overflow = 'hidden';
+    if (!overlay.open) overlay.showModal();
 }
 
 function closeLightbox() {
     const overlay = document.getElementById('event-lightbox');
-    if (!overlay) return;
-
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
+    if (overlay) overlay.close();
 }
 
 function stepLightbox(delta) {
@@ -286,7 +260,7 @@ function updateLightboxImage() {
 
     image.src = images[lightboxIndex];
     image.alt = `${event.type} with ${event.client}`;
-    caption.textContent = `${event.client} — ${event.type} · Photo ${lightboxIndex + 1} of ${images.length}`;
+    caption.textContent = `${event.type}, ${event.client} (${lightboxIndex + 1} of ${images.length})`;
 
     // Hide prev/next entirely when there's only one photo to show
     const multiplePhotos = images.length > 1;
@@ -300,7 +274,6 @@ function updateLightboxImage() {
 ============================================================ */
 
 function showEventsError(message) {
-    const gallery = document.getElementById('event-gallery');
     const list = document.getElementById('event-list');
 
     const errorHTML = `
@@ -310,7 +283,6 @@ function showEventsError(message) {
         </div>
     `;
 
-    if (gallery) gallery.innerHTML = errorHTML;
     if (list) list.innerHTML = errorHTML;
 }
 
@@ -323,15 +295,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         EVENTS = await loadEvents();
         buildLightboxDom();
-
-        const gallery = document.getElementById('event-gallery');
-        if (gallery) {
-            try {
-                renderGallery(EVENTS, gallery);
-            } catch (error) {
-                console.error('Gallery rendering error:', error);
-            }
-        }
 
         const engagementList = document.getElementById('event-list');
         if (engagementList) {
