@@ -45,7 +45,7 @@
     --bar-height: 56px;
 }
 
-/* Light areas: the logo band, the enquiry form and the privacy page */
+/* Light areas: the enquiry form and the privacy page */
 .light {
     color-scheme: light;
     --bg: #ffffff;
@@ -355,21 +355,85 @@ p { text-wrap: pretty; }
 .hero-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 
 
-/* ---------- Organisations ---------- */
+/* ---------- Organisations ----------
+   js/logo-loop.js turns the row into a moving, curved loop.
+   Without it, or with less motion, the logos wrap and stay still. */
 
-.logos { padding-block: 44px; }
+.logos { padding-block: 44px 40px; overflow: hidden; }
+
+.logos-heading { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
 .logos h2 { color: var(--label-2); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; text-align: center; }
 
-.logo-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 32px;
-    margin-top: 24px;
+.logo-pause {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--label-2);
 }
 
-.logo-row img { height: 76px; width: auto; }
+.logo-pause[hidden] { display: none; }
+.logo-pause:active { background: var(--fill); }
+.logo-pause svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.logo-pause .icon-play { display: none; fill: currentColor; }
+.logo-pause.is-paused .icon-play { display: inline; }
+.logo-pause.is-paused .icon-pause { display: none; }
+
+@media (hover: hover) {
+    .logo-pause:hover { color: var(--label); }
+}
+
+.logo-row {
+    --card: 250px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 28px;
+    padding-inline: 20px;
+}
+
+.logo-row:not(.is-looping) { --card: 200px; }
+
+.logo-row li {
+    display: grid;
+    place-items: center;
+    width: var(--card);
+    height: calc(var(--card) * 0.56);
+    padding: 20px;
+    border-radius: 24px;
+    background: #ffffff;
+}
+
+.logo-row img { max-height: 100%; width: auto; }
+
+.logo-row.is-looping {
+    position: relative;
+    height: calc(var(--card) * 0.56 + 60px);
+    margin-top: 10px;
+    padding-inline: 0;
+    perspective: 1100px;
+    cursor: grab;
+    touch-action: pan-y; /* up and down still scrolls the page */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.logo-row.is-looping.is-dragging { cursor: grabbing; }
+
+.logo-row.is-looping li {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    border: 2px solid transparent; /* a clear rim keeps the tilted edges smooth */
+    background-clip: padding-box;
+    will-change: transform;
+    backface-visibility: hidden;
+}
 
 
 /* ---------- Sections ---------- */
@@ -926,7 +990,6 @@ p { text-wrap: pretty; }
 @media (max-width: 1000px) {
     .bento { gap: 14px; }
     .tile { padding: 18px; }
-    .logo-row { justify-content: center; }
     .program-grid { gap: 40px; }
     .approach { gap: 48px; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -1010,8 +1073,9 @@ p { text-wrap: pretty; }
     .nav-links a:not(.button) { min-height: 50px; padding-inline: 16px; font-size: 1rem; }
     .nav-links .button { min-height: 50px; margin: 8px 0 0; font-size: 1rem; }
 
-    .logo-row { justify-content: center; gap: 22px 28px; }
-    .logo-row img { height: 58px; }
+    .logo-row,
+    .logo-row:not(.is-looping) { --card: 164px; gap: 14px; padding-inline: 16px; }
+    .logo-row li { padding: 14px; border-radius: 20px; }
 
     .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(190px, auto); gap: 12px; margin-top: 36px; }
     .tile { padding: 20px; font-size: 1rem; }

@@ -98,18 +98,22 @@
 
 <!-- ===== ORGANISATIONS ===== -->
 
-<section class="logos light" aria-labelledby="logos-title">
-    <div class="container">
+<section class="logos" aria-labelledby="logos-title">
+    <div class="container logos-heading">
         <h2 id="logos-title">Selected organisations Sakwa has trained</h2>
 
-        <ul class="logo-row">
-            <li><img src="images/organisations/kenya-red-cross.png" alt="Kenya Red Cross" width="520" height="232"></li>
-            <li><img src="images/organisations/somo.png" alt="SOMO" width="520" height="232"></li>
-            <li><img src="images/organisations/kcc.png" alt="New Kenya Co-operative Creameries" width="520" height="232"></li>
-            <li><img src="images/organisations/karen-country-club.png" alt="Karen Country Club" width="520" height="232"></li>
-            <li><img src="images/organisations/helb.png" alt="HELB" width="520" height="232"></li>
-        </ul>
+        <button class="logo-pause" type="button" aria-label="Pause moving logos" hidden>
+            <svg viewBox="0 0 22 22" aria-hidden="true"><path class="icon-pause" d="M8 5v12M14 5v12"/><path class="icon-play" d="M8 5l9 6-9 6z"/></svg>
+        </button>
     </div>
+
+    <ul class="logo-row">
+        <li><img src="images/organisations/kenya-red-cross.png" alt="Kenya Red Cross" width="520" height="232" draggable="false"></li>
+        <li><img src="images/organisations/somo.png" alt="SOMO" width="520" height="232" draggable="false"></li>
+        <li><img src="images/organisations/kcc.png" alt="New Kenya Co-operative Creameries" width="520" height="232" draggable="false"></li>
+        <li><img src="images/organisations/karen-country-club.png" alt="Karen Country Club" width="520" height="232" draggable="false"></li>
+        <li><img src="images/organisations/helb.png" alt="HELB" width="520" height="232" draggable="false"></li>
+    </ul>
 </section>
 
 
@@ -636,6 +640,7 @@
 <script src="js/main.js"></script>
 <script src="js/events.js" defer></script>
 <script src="js/stats-countup.js" defer></script>
+<script src="js/logo-loop.js" defer></script>
 
 <!-- Smooth scrolling and scroll animations -->
 <script src="js/lenis.min.js" defer></script>

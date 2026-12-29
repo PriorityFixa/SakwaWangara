@@ -20,7 +20,6 @@
 
   // Blocks that fade up on scroll. Blocks that sit side by side follow each other.
   const REVEAL = [
-    '.logo-row',
     '.about-text',
     '.impact h2',
     '.tile',
