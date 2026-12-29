@@ -68,12 +68,10 @@ Provides organisations with a way to enquire about and book training sessions.
 * HTML5
 * CSS3
 * JavaScript
-* Google Fonts
 
 ### Fonts
 
-* Manrope
-* DM Sans
+Each device's own system font (San Francisco on Apple devices). No fonts are downloaded.
 
 ## 📁 Project Structure
 
@@ -100,17 +98,16 @@ sakwa-wangara/
 
 ## 🎨 Design Direction
 
-The website uses a premium corporate aesthetic with:
+The website follows the principles of Apple's Human Interface Guidelines:
 
-* Clean layouts
-* Strong typography
-* Professional photography
-* Generous whitespace
-* Clear calls to action
-* Modern responsive design
-* Professional corporate messaging
+* One dark, stage-like appearance so the photos lead; the enquiry form is light
+* System font, sized in `rem` so it grows with the visitor's text size
+* Tap targets of at least 44px, with visible focus and pressed states
+* Gold for actions, crimson from Sakwa's shirt for the big moments
+* Translucent material on the header and photo viewer controls only
+* Motion switches off for visitors who ask for less of it
 
-The design is intended to feel personal and credible rather than like a generic training-company website.
+Colours are variables at the top of `css/style.css`. Cropped photos for the large scenes are in `images/scenes/`. Scroll motion is in `css/effects.css`.
 
 ## 📸 Images
 
